@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumea - Illuminate Your Vision</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#121212',
+                        darkLight: '#1E1E1E',
+                        darkLighter: '#2A2A2A',
+                        electric: '#00BFFF',
+                        electricDark: '#0099CC',
+                        softWhite: '#F5F5F5',
+                        softGray: '#AAAAAA',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #121212;
+            color: #F5F5F5;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1E1E1E;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00BFFF;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0099CC;
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #00BFFF, #00FF88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Glow Effects */
+        .glow {
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.3);
+        }
+        .glow-hover:hover {
+            box-shadow: 0 0 30px rgba(0, 191, 255, 0.5);
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(0, 191, 255, 0.5);
+        }
+
+        /* Glass Effect */
+        .glass {
+            background: rgba(30, 30, 30, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Animated Background */
+        .hero-bg {
+            background: radial-gradient(ellipse at top, rgba(0, 191, 255, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at bottom right, rgba(0, 255, 136, 0.1) 0%, transparent 50%),
+                        #121212;
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Pulse Animation */
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 191, 255, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(0, 191, 255, 0.6); }
+        }
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        /* Image Hover Effect */
+        .img-hover {
+            transition: all 0.4s ease;
+        }
+        .img-hover:hover {
+            transform: scale(1.05);
+        }
+        .img-overlay {
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+        }
+
+        /* Card Hover */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 191, 255, 0.5);
+        }
+
+        /* Button Styles */
+        .btn-primary {
+            background: linear-gradient(135deg, #00BFFF, #0099CC);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 191, 255, 0.4);
+        }
+        .btn-secondary {
+            border: 2px solid #00BFFF;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background: rgba(0, 191, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Modal */
+        .modal {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        .mobile-menu.hidden {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        .mobile-menu.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        /* Pricing Popular Badge */
+        .popular-badge {
+            background: linear-gradient(135deg, #00BFFF, #00FF88);
+        }
+
+        /* Testimonial Card */
+        .testimonial-card {
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.9), rgba(42, 42, 42, 0.9));
+        }
+
+        /* Input Focus */
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #00BFFF;
+            box-shadow: 0 0 0 3px rgba(0, 191, 255, 0.2);
+        }
+
+        /* Section Divider */
+        .section-divider {
+            background: linear-gradient(90deg, transparent, #00BFFF, transparent);
+            height: 1px;
+        }
+    </style>
+</head>
+<body class="font-poppins">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed w-full z-50 glass">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-electric to-green-400 flex items-center justify-center">
+                            <i class="fas fa-sun text-dark text-lg"></i>
+                        </div>
+                        <span class="text-2xl font-bold gradient-text">Lumea</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="text-softWhite hover:text-electric transition font-medium">Home</a>
+                    <a href="#about" class="text-softGray hover:text-electric transition font-medium">About</a>
+                    <a href="#services" class="text-softGray hover:text-electric transition font-medium">Services</a>
+                    <a href="#pricing" class="text-softGray hover:text-electric transition font-medium">Pricing</a>
+                    <a href="#portfolio" class="text-softGray hover:text-electric transition font-medium">Portfolio</a>
+                    <a href="#testimonials" class="text-softGray hover:text-electric transition font-medium">Testimonials</a>
+                    <a href="#contact" class="text-softGray hover:text-electric transition font-medium">Contact</a>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="hidden lg:block">
+                    <button onclick="openModal('getStartedModal')" class="btn-primary px-6 py-3 rounded-full font-semibold text-dark">
+                        Get Started <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden text-softWhite p-2">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu hidden fixed inset-0 z-50 lg:hidden">
+        <div class="absolute inset-0 bg-dark/95 backdrop-blur-lg">
+            <div class="flex flex-col h-full p-6">
+                <div class="flex justify-between items-center mb-10">
+                    <span class="text-2xl font-bold gradient-text">Lumea</span>
+                    <button id="closeMobileMenu" class="text-softWhite p-2">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+                <div class="flex flex-col space-y-6 text-center">
+                    <a href="#home" class="text-xl text-softWhite hover:text-electric transition" onclick="closeMobileMenu()">Home</a>
+                    <a href="#about" class="text-xl text-softGray hover:text-electric transition" onclick="closeMobileMenu()">About</a>
+                    <a href="#services" class="text-xl text-softGray hover:text-electric transition" onclick="closeMobileMenu()">Services</a>
+                    <a href="#pricing" class="text-xl text-softGray hover:text-electric transition" onclick="closeMobileMenu()">Pricing</a>
+                    <a href="#portfolio" class="text-xl text-softGray hover:text-electric transition" onclick="closeMobileMenu()">Portfolio</a>
+                    <a href="#testimonials" class="text-xl text-softGray hover:text-electric transition" onclick="closeMobileMenu()">Testimonials</a>
+                    <a href="#contact" class="text-xl text-softGray hover:text-electric transition" onclick="closeMobileMenu()">Contact</a>
+                </div>
+                <div class="mt-auto">
+                    <button onclick="openModal('getStartedModal'); closeMobileMenu();" class="btn-primary w-full py-4 rounded-full font-semibold text-dark">
+                        Get Started <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-bg min-h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Hero Content -->
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center px-4 py-2 rounded-full bg-darkLight border border-darkLighter mb-6">
+                        <span class="w-2 h-2 rounded-full bg-green-400 mr-2 animate-pulse"></span>
+                        <span class="text-sm text-softGray">Now Available Worldwide</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-tight mb-6">
+                        Illuminate Your
+                        <span class="gradient-text text-glow"> Digital Vision</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl text-softGray mb-8 max-w-xl mx-auto lg:mx-0">
+                        Transform your ideas into stunning digital experiences. We craft innovative solutions that light up your brand and captivate your audience.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button onclick="openModal('getStartedModal')" class="btn-primary px-8 py-4 rounded-full font-semibold text-dark text-lg pulse-glow">
+                            Start Your Journey <i class="fas fa-rocket ml-2"></i>
+                        </button>
+                        <a href="#about" class="btn-secondary px-8 py-4 rounded-full font-semibold text-electric text-lg">
+                            Learn More <i class="fas fa-chevron-down ml-2"></i>
+                        </a>
+                    </div>
+                    <!-- Stats -->
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-8 mt-12">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-electric">500+</div>
+                            <div class="text-sm text-softGray">Projects Completed</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-electric">98%</div>
+                            <div class="text-sm text-softGray">Client Satisfaction</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-electric">24/7</div>
+                            <div class="text-sm text-softGray">Premium Support</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual -->
+                <div class="relative hidden lg:block">
+                    <div class="float">
+                        <div class="relative">
+                            <!-- Main Card -->
+                            <div class="glass rounded-3xl p-8 glow">
+                                <div class="flex items-center space-x-4 mb-6">
+                                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-electric to-green-400 flex items-center justify-center">
+                                        <i class="fas fa-chart-line text-dark text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-softWhite">Performance</div>
+                                        <div class="text-sm text-softGray">Real-time analytics</div>
+                                    </div>
+                                </div>
+                                <div class="h-40 bg-darkLighter rounded-xl flex items-end p-4 space-x-2">
+                                    <div class="w-8 h-16 bg-gradient-to-t from-electric to-green-400 rounded"></div>
+                                    <div class="w-8 h-24 bg-gradient-to-t from-electric to-green-400 rounded"></div>
+                                    <div class="w-8 h-20 bg-gradient-to-t from-electric to-green-400 rounded"></div>
+                                    <div class="w-8 h-32 bg-gradient-to-t from-electric to-green-400 rounded"></div>
+                                    <div class="w-8 h-28 bg-gradient-to-t from-electric to-green-400 rounded"></div>
+                                    <div class="w-8 h-36 bg-gradient-to-t from-electric to-green-400 rounded"></div>
+                                </div>
+                            </div>
+                            <!-- Floating Elements -->
+                            <div class="absolute -top-6 -right-6 glass rounded-2xl p-4 glow">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center">
+                                        <i class="fas fa-check text-white"></i>
+                                    </div>
+                                    <div class="text-sm font-medium">Project Launched!</div>
+                                </div>
+                            </div>
+                            <div class="absolute -bottom-6 -left-6 glass rounded-2xl p-4 glow">
+                                <div class="flex items-center space-x-3">
+                                    <div class="flex -space-x-2">
+                                        <div class="w-8 h-8 rounded-full bg-electric"></div>
+                                        <div class="w-8 h-8 rounded-full bg-purple-500"></div>
+                                        <div class="w-8 h-8 rounded-full bg-pink-500"></div>
+                                    </div>
+                                    <div class="text-sm font-medium">+2.5k Users</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-20 bg-darkLight">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- About Image -->
+                <div class="relative">
+                    <div class="relative rounded-3xl overflow-hidden glow">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=500&fit=crop" alt="Team collaboration" class="w-full h-auto">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark/60 to-transparent"></div>
+                    </div>
+                    <!-- Experience Badge -->
+                    <div class="absolute -bottom-6 -right-6 glass rounded-2xl p-6 glow">
+                        <div class="text-4xl font-bold gradient-text">10+</div>
+                        <div class="text-softGray">Years Experience</div>
+                    </div>
+                </div>
+
+                <!-- About Content -->
+                <div>
+                    <div class="inline-flex items-center px-4 py-2 rounded-full bg-dark border border-darkLighter mb-6">
+                        <span class="text-sm text-electric font-medium">About Us</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+                        We're on a mission to
+                        <span class="gradient-text">illuminate innovation</span>
+                    </h2>
+                    <p class="text-lg text-softGray mb-6">
+                        At Lumea, we believe in the power of light – the light of new ideas, creative solutions, and transformative technology. Founded in 2014, we've been at the forefront of digital innovation.
+                    </p>
+                    <p class="text-lg text-softGray mb-8">
+                        Our team of passionate creators, developers, and strategists work together to bring your vision to life. We don't just build products; we craft experiences that resonate.
+                    </p>
+
+                    <!-- Values -->
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-lg bg-electric/20 flex items-center justify-center">
+                                <i class="fas fa-lightbulb text-electric"></i>
+                            </div>
+                            <span class="font-medium">Innovation First</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-lg bg-electric/20 flex items-center justify-center">
+                                <i class="fas fa-users text-electric"></i>
+                            </div>
+                            <span class="font-medium">Client Focused</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-lg bg-electric/20 flex items-center justify-center">
+                                <i class="fas fa-award text-electric"></i>
+                            </div>
+                            <span class="font-medium">Quality Driven</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-lg bg-electric/20 flex items-center justify-center">
+                                <i class="fas fa-handshake text-electric"></i>
+                            </div>
+                            <span class="font-medium">Trusted Partner</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider"></div>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-20 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center px-4 py-2 rounded-full bg-darkLight border border-darkLighter mb-6">
+                    <span class="text-sm text-electric font-medium">Our Services</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+                    Solutions that <span class="gradient-text">shine</span>
+                </h2>
+                <p class="text-lg text-softGray max-w-2xl mx-auto">
+                    We offer a comprehensive suite of services designed to elevate your digital presence and drive real results.
+                </p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="card-hover glass rounded-2xl p-6 border border-transparent">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-electric to-cyan-400 flex items-center justify-center mb-6">
+                        <i class="fas fa-code text-dark text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Web Development</h3>
+                    <p class="text-softGray mb-4">Custom websites and web applications built with cutting-edge technologies.</p>
+                    <a href="#contact" class="inline-flex items-center text-electric hover:underline font-medium">
+                        Learn More <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="card-hover glass rounded-2xl p-6 border border-transparent">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center mb-6">
+                        <i class="fas fa-palette text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">UI/UX Design</h3>
+                    <p class="text-softGray mb-4">Beautiful, intuitive interfaces that delight users and drive engagement.</p>
+                    <a href="#contact" class="inline-flex items-center text-electric hover:underline font-medium">
+                        Learn More <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="card-hover glass rounded-2xl p-6 border border-transparent">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-500 to-emerald-400 flex items-center justify-center mb-6">
+                        <i class="fas fa-mobile-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Mobile Apps</h3>
+                    <p class="text-softGray mb-4">Native and cross-platform mobile applications for iOS and Android.</p>
+                    <a href="#contact" class="inline-flex items-center text-electric hover:underline font-medium">
+                        Learn More <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                    </a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="card-hover glass rounded-2xl p-6 border border-transparent">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500 to-yellow-400 flex items-center justify-center mb-6">
+                        <i class="fas fa-bullhorn text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Digital Marketing</h3>
+                    <p class="text-softGray mb-4">Strategic campaigns that amplify your reach and maximize ROI.</p>
+                    <a href="#contact" class="inline-flex items-center text-electric hover:underline font-medium">
+                        Learn More <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section id="pricing" class="py-20 bg-darkLight">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center px-4 py-2 rounded-full bg-dark border border-darkLighter mb-6">
+                    <span class="text-sm text-electric font-medium">Pricing Plans</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+                    Simple, transparent <span class="gradient-text">pricing</span>
+                </h2>
+                <p class="text-lg text-softGray max-w-2xl mx-auto">
+                    Choose the perfect plan for your needs. No hidden fees, no surprises.
+                </p>
+            </div>
+
+            <!-- Pricing Cards -->
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Basic Plan -->
+                <div class="card-hover glass rounded-3xl p-8 border border-transparent">
+                    <div class="text-center mb-8">
+                        <h3 class="text-xl font-bold mb-2">Basic</h3>
+                        <p class="text-softGray text-sm mb-4">Perfect for startups</p>
+                        <div class="flex items-baseline justify-center">
+                            <span class="text-5xl font-bold">$29</span>
+                            <span class="text-softGray ml-2">/month</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-electric mr-3"></i>
+                            <span>5 Projects</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-electric mr-3"></i>
+                            <span>10GB Storage</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-electric mr-3"></i>
+                            <span>Basic Analytics</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-electric mr-3"></i>
+                            <span>Email Support</span>
+                        </li>
+                        <li class="flex items-center text-softGray/50">
+                            <i class="fas fa-times mr-3"></i>
+                            <span>Custom Domain</span>
+                        </li>
+                        <li class="flex items-center text-softGray/50">
+                            <i class="fas fa-times mr-3"></i>
+                            <span>Priority Support</span>
+                        </li>
+                    </ul>
+                    <button onclick="openModal('pricingModal')" class="btn-secondary w-full py-4 rounded-xl font-semibold text-electric">
+                        Get Started
+                    </button>
+                </div>
+
+                <!-- Pro Plan (Popular) -->
+                <div class="relative card-hover glass rounded-3xl p-8 border-2 border-electric glow transform scale-105">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="popular-badge px-4 py-1 rounded-full text-dark text-sm font-bold">Most Popular</span>
+                    </div>
+                    <div class="text-center mb-8 pt-2">
+                        <h3 class="text-xl font-bold mb-2">Pro</h3>
+                        <p class="text-softGray text-sm mb-4">For growing businesses</p>
+                        <div class="flex items-baseline justify-center">
+                            <span class="text-5xl font-bold gradient-text">$79</span>
+                            <span class="text-softGray ml-2">/month</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-electric mr-3"></i>
+                            <span>Unlimited Projects</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-electric mr-3"></i>
+                            <span>100GB Storage</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-electric mr-3"></i>
+                            <span>Advanced Analytics</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-electric mr-3"></i>
+                            <span>Priority Support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-electric mr-3"></i>
+                            <span>Custom Domain</span>
+                        </li>
+                        <li class="flex items-center text-softGray/50">
+                            <i class="fas fa-times mr-3"></i>
+                            <span>White Label</span>
+                        </li>
+                    </ul>
+                    <button onclick="openModal('pricingModal')" class="btn-primary w-full py-4 rounded-xl font-semibold text-dark">
+                        Get Started
+                    </button>
+                </div>
+
+                <!-- Premium Plan -->
+                <div class="card-hover glass rounded-3xl p-8 border border-transparent">
+                    <div class="text-center mb-8">
+                        <h3 class="text-xl font-bold mb-2">Premium</h3>
+                        <p class="text-softGray text-sm mb-4">For enterprises</p>
+                        <div class="flex items-baseline justify-center">
+                            <span class="text-5xl font-bold">$199</span>
+                            <span class="text-softGray ml-2">/month</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-electric mr-3"></i>
+                            <span>Unlimited Everything</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-electric mr-3"></i>
+                            <span>1TB Storage</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-electric mr-3"></i>
+                            <span>Enterprise Analytics</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-electric mr-3"></i>
+                            <span>24/7 Phone Support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-electric mr-3"></i>
+                            <span>Custom Domain</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-electric mr-3"></i>
+                            <span>White Label</span>
+                        </li>
+                    </ul>
+                    <button onclick="openModal('pricingModal')" class="btn-secondary w-full py-4 rounded-xl font-semibold text-electric">
+                        Contact Sales
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider"></div>
+
+    <!-- PORTFOLIO SECTION -->
+    <section id="portfolio" class="py-20 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center px-4 py-2 rounded-full bg-darkLight border border-darkLighter mb-6">
+                    <span class="text-sm text-electric font-medium">Our Work</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+                    Featured <span class="gradient-text">projects</span>
+                </h2>
+                <p class="text-lg text-softGray max-w-2xl mx-auto">
+                    Explore our latest work and see how we've helped businesses achieve their digital goals.
+                </p>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Portfolio Item 1 -->
+                <div class="group relative rounded-2xl overflow-hidden cursor-pointer" onclick="openModal('portfolioModal1')">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop" alt="Project 1" class="w-full h-64 object-cover img-hover">
+                    <div class="absolute inset-0 img-overlay opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                        <div>
+                            <h4 class="text-lg font-bold text-softWhite">E-Commerce Platform</h4>
+                            <p class="text-softGray text-sm">Web Development</p>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <div class="w-10 h-10 rounded-full bg-electric flex items-center justify-center">
+                            <i class="fas fa-expand text-dark"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 2 -->
+                <div class="group relative rounded-2xl overflow-hidden cursor-pointer" onclick="openModal('portfolioModal2')">
+                    <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&h=400&fit=crop" alt="Project 2" class="w-full h-64 object-cover img-hover">
+                    <div class="absolute inset-0 img-overlay opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                        <div>
+                            <h4 class="text-lg font-bold text-softWhite">Mobile Banking App</h4>
+                            <p class="text-softGray text-sm">Mobile Development</p>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <div class="w-10 h-10 rounded-full bg-electric flex items-center justify-center">
+                            <i class="fas fa-expand text-dark"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 3 -->
+                <div class="group relative rounded-2xl overflow-hidden cursor-pointer" onclick="openModal('portfolioModal3')">
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&h=400&fit=crop" alt="Project 3" class="w-full h-64 object-cover img-hover">
+                    <div class="absolute inset-0 img-overlay opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                        <div>
+                            <h4 class="text-lg font-bold text-softWhite">Brand Identity</h4>
+                            <p class="text-softGray text-sm">UI/UX Design</p>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <div class="w-10 h-10 rounded-full bg-electric flex items-center justify-center">
+                            <i class="fas fa-expand text-dark"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 4 -->
+                <div class="group relative rounded-2xl overflow-hidden cursor-pointer" onclick="openModal('portfolioModal4')">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop" alt="Project 4" class="w-full h-64 object-cover img-hover">
+                    <div class="absolute inset-0 img-overlay opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                        <div>
+                            <h4 class="text-lg font-bold text-softWhite">Analytics Dashboard</h4>
+                            <p class="text-softGray text-sm">Web Application</p>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <div class="w-10 h-10 rounded-full bg-electric flex items-center justify-center">
+                            <i class="fas fa-expand text-dark"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 5 -->
+                <div class="group relative rounded-2xl overflow-hidden cursor-pointer" onclick="openModal('portfolioModal5')">
+                    <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=600&h=400&fit=crop" alt="Project 5" class="w-full h-64 object-cover img-hover">
+                    <div class="absolute inset-0 img-overlay opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                        <div>
+                            <h4 class="text-lg font-bold text-softWhite">Marketing Campaign</h4>
+                            <p class="text-softGray text-sm">Digital Marketing</p>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <div class="w-10 h-10 rounded-full bg-electric flex items-center justify-center">
+                            <i class="fas fa-expand text-dark"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 6 -->
+                <div class="group relative rounded-2xl overflow-hidden cursor-pointer" onclick="openModal('portfolioModal6')">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=400&fit=crop" alt="Project 6" class="w-full h-64 object-cover img-hover">
+                    <div class="absolute inset-0 img-overlay opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                        <div>
+                            <h4 class="text-lg font-bold text-softWhite">SaaS Platform</h4>
+                            <p class="text-softGray text-sm">Full Stack Development</p>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <div class="w-10 h-10 rounded-full bg-electric flex items-center justify-center">
+                            <i class="fas fa-expand text-dark"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section id="testimonials" class="py-20 bg-darkLight">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center px-4 py-2 rounded-full bg-dark border border-darkLighter mb-6">
+                    <span class="text-sm text-electric font-medium">Testimonials</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+                    What our <span class="gradient-text">clients say</span>
+                </h2>
+                <p class="text-lg text-softGray max-w-2xl mx-auto">
+                    Don't just take our word for it. Here's what our amazing clients have to say.
+                </p>
+            </div>
+
+            <!-- Testimonials Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card rounded-2xl p-8 border border-darkLighter">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-softGray mb-6 italic">
+                        "Lumea transformed our online presence completely. Their attention to detail and creative approach exceeded all our expectations. Highly recommended!"
+                    </p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Johnson" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <div class="font-semibold text-softWhite">Sarah Johnson</div>
+                            <div class="text-sm text-softGray">CEO, TechStart Inc.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card rounded-2xl p-8 border border-darkLighter">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-softGray mb-6 italic">
+                        "Working with Lumea was a game-changer for our business. They delivered a stunning mobile app that our users absolutely love. True professionals!"
+                    </p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <div class="font-semibold text-softWhite">Michael Chen</div>
+                            <div class="text-sm text-softGray">Founder, AppVenture</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card rounded-2xl p-8 border border-darkLighter">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-softGray mb-6 italic">
+                        "The team at Lumea brings creativity and technical expertise together perfectly. Our new website has dramatically increased our conversion rates."
+                    </p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emily Rodriguez" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <div class="font-semibold text-softWhite">Emily Rodriguez</div>
+                            <div class="text-sm text-softGray">Marketing Director, Bloom Co.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="mt-16 text-center">
+                <p class="text-softGray mb-8">Trusted by leading companies worldwide</p>
+                <div class="flex flex-wrap justify-center items-center gap-8 opacity-50">
+                    <div class="text-2xl font-bold text-softGray">Google</div>
+                    <div class="text-2xl font-bold text-softGray">Microsoft</div>
+                    <div class="text-2xl font-bold text-softGray">Spotify</div>
+                    <div class="text-2xl font-bold text-softGray">Airbnb</div>
+                    <div class="text-2xl font-bold text-softGray">Stripe</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider"></div>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-20 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center px-4 py-2 rounded-full bg-darkLight border border-darkLighter mb-6">
+                    <span class="text-sm text-electric font-medium">Contact Us</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+                    Let's <span class="gradient-text">connect</span>
+                </h2>
+                <p class="text-lg text-softGray max-w-2xl mx-auto">
+                    Ready to start your next project? Get in touch with us and let's make something amazing together.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="glass rounded-3xl p-8">
+                    <form id="contactForm" class="space-y-6">
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">First Name</label>
+                                <input type="text" placeholder="John" required class="w-full px-4 py-3 rounded-xl bg-darkLighter border border-darkLighter text-softWhite placeholder-softGray/50 transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Last Name</label>
+                                <input type="text" placeholder="Doe" required class="w-full px-4 py-3 rounded-xl bg-darkLighter border border-darkLighter text-softWhite placeholder-softGray/50 transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Email</label>
+                            <input type="email" placeholder="john@example.com" required class="w-full px-4 py-3 rounded-xl bg-darkLighter border border-darkLighter text-softWhite placeholder-softGray/50 transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Subject</label>
+                            <select class="w-full px-4 py-3 rounded-xl bg-darkLighter border border-darkLighter text-softWhite transition">
+                                <option>Web Development</option>
+                                <option>UI/UX Design</option>
+                                <option>Mobile Apps</option>
+                                <option>Digital Marketing</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Message</label>
+                            <textarea rows="5" placeholder="Tell us about your project..." required class="w-full px-4 py-3 rounded-xl bg-darkLighter border border-darkLighter text-softWhite placeholder-softGray/50 transition resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary w-full py-4 rounded-xl font-semibold text-dark text-lg">
+                            Send Message <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Info & Map -->
+                <div class="space-y-8">
+                    <!-- Contact Cards -->
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="glass rounded-2xl p-6 border border-darkLighter">
+                            <div class="w-12 h-12 rounded-xl bg-electric/20 flex items-center justify-center mb-4">
+                                <i class="fas fa-envelope text-electric text-xl"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">Email Us</h4>
+                            <p class="text-softGray text-sm">hello@lumea.io</p>
+                        </div>
+                        <div class="glass rounded-2xl p-6 border border-darkLighter">
+                            <div class="w-12 h-12 rounded-xl bg-electric/20 flex items-center justify-center mb-4">
+                                <i class="fas fa-phone text-electric text-xl"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">Call Us</h4>
+                            <p class="text-softGray text-sm">+1 (555) 123-4567</p>
+                        </div>
+                        <div class="glass rounded-2xl p-6 border border-darkLighter">
+                            <div class="w-12 h-12 rounded-xl bg-electric/20 flex items-center justify-center mb-4">
+                                <i class="fas fa-map-marker-alt text-electric text-xl"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">Location</h4>
+                            <p class="text-softGray text-sm">San Francisco, CA</p>
+                        </div>
+                        <div class="glass rounded-2xl p-6 border border-darkLighter">
+                            <div class="w-12 h-12 rounded-xl bg-electric/20 flex items-center justify-center mb-4">
+                                <i class="fas fa-clock text-electric text-xl"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">Hours</h4>
+                            <p class="text-softGray text-sm">Mon-Fri, 9am-6pm PST</p>
+                        </div>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="rounded-2xl overflow-hidden h-64 glow">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d100939.98555098464!2d-122.507640!3d37.757815!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80859a6d00690021%3A0x4a501367f076adff!2sSan%20Francisco%2C%20CA!5e0!3m2!1sen!2sus!4v1650000000000!5m2!1sen!2sus" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0; filter: grayscale(100%) invert(92%) contrast(83%);" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="text-center">
+                        <p class="text-softGray mb-4">Follow us on social media</p>
+                        <div class="flex justify-center space-x-4">
+                            <a href="#" class="w-12 h-12 rounded-xl bg-darkLighter flex items-center justify-center hover:bg-electric hover:text-dark transition group">
+                                <i class="fab fa-twitter text-xl text-softGray group-hover:text-dark"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 rounded-xl bg-darkLighter flex items-center justify-center hover:bg-electric hover:text-dark transition group">
+                                <i class="fab fa-facebook-f text-xl text-softGray group-hover:text-dark"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 rounded-xl bg-darkLighter flex items-center justify-center hover:bg-electric hover:text-dark transition group">
+                                <i class="fab fa-instagram text-xl text-softGray group-hover:text-dark"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 rounded-xl bg-darkLighter flex items-center justify-center hover:bg-electric hover:text-dark transition group">
+                                <i class="fab fa-linkedin-in text-xl text-softGray group-hover:text-dark"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 rounded-xl bg-darkLighter flex items-center justify-center hover:bg-electric hover:text-dark transition group">
+                                <i class="fab fa-github text-xl text-softGray group-hover:text-dark"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-darkLight border-t border-darkLighter">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <!-- Brand -->
+                <div class="lg:col-span-1">
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-electric to-green-400 flex items-center justify-center">
+                            <i class="fas fa-sun text-dark text-lg"></i>
+                        </div>
+                        <span class="text-2xl font-bold gradient-text">Lumea</span>
+                    </div>
+                    <p class="text-softGray mb-6">
+                        Illuminating the path to digital excellence. We create stunning digital experiences that captivate and convert.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-softGray hover:text-electric transition">
+                            <i class="fab fa-twitter text-lg"></i>
+                        </a>
+                        <a href="#" class="text-softGray hover:text-electric transition">
+                            <i class="fab fa-facebook-f text-lg"></i>
+                        </a>
+                        <a href="#" class="text-softGray hover:text-electric transition">
+                            <i class="fab fa-instagram text-lg"></i>
+                        </a>
+                        <a href="#" class="text-softGray hover:text-electric transition">
+                            <i class="fab fa-linkedin-in text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold text-softWhite mb-6">Quick Links</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#home" class="text-softGray hover:text-electric transition">Home</a></li>
+                        <li><a href="#about" class="text-softGray hover:text-electric transition">About Us</a></li>
+                        <li><a href="#services" class="text-softGray hover:text-electric transition">Services</a></li>
+                        <li><a href="#portfolio" class="text-softGray hover:text-electric transition">Portfolio</a></li>
+                        <li><a href="#contact" class="text-softGray hover:text-electric transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="font-semibold text-softWhite mb-6">Services</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-softGray hover:text-electric transition">Web Development</a></li>
+                        <li><a href="#" class="text-softGray hover:text-electric transition">UI/UX Design</a></li>
+                        <li><a href="#" class="text-softGray hover:text-electric transition">Mobile Apps</a></li>
+                        <li><a href="#" class="text-softGray hover:text-electric transition">Digital Marketing</a></li>
+                        <li><a href="#" class="text-softGray hover:text-electric transition">Brand Strategy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="font-semibold text-softWhite mb-6">Newsletter</h4>
+                    <p class="text-softGray mb-4">Subscribe to our newsletter for the latest updates and insights.</p>
+                    <form class="space-y-3">
+                        <input type="email" placeholder="Enter your email" class="w-full px-4 py-3 rounded-xl bg-dark border border-darkLighter text-softWhite placeholder-softGray/50 transition">
+                        <button type="submit" class="btn-primary w-full py-3 rounded-xl font-semibold text-dark">
+                            Subscribe <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Bottom Footer -->
+            <div class="border-t border-darkLighter mt-12 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                    <p class="text-softGray text-sm">
+                        &copy; 2024 Lumea. All rights reserved.
+                    </p>
+                    <div class="flex space-x-6 text-sm">
+                        <a href="#" class="text-softGray hover:text-electric transition">Privacy Policy</a>
+                        <a href="#" class="text-softGray hover:text-electric transition">Terms of Service</a>
+                        <a href="#" class="text-softGray hover:text-electric transition">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+
+    <!-- Get Started Modal -->
+    <div id="getStartedModal" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-dark/80 backdrop-blur-sm" onclick="closeModal('getStartedModal')"></div>
+        <div class="relative glass rounded-3xl p-8 max-w-md w-full border border-electric/30 glow transform scale-95 transition-transform">
+            <button onclick="closeModal('getStartedModal')" class="absolute top-4 right-4 text-softGray hover:text-softWhite">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-electric to-green-400 flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-rocket text-dark text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Get Started Today</h3>
+                <p class="text-softGray">Fill out the form below and we'll get back to you within 24 hours.</p>
+            </div>
+            <form class="space-y-4">
+                <input type="text" placeholder="Your Name" class="w-full px-4 py-3 rounded-xl bg-darkLighter border border-darkLighter text-softWhite placeholder-softGray/50 transition">
+                <input type="email" placeholder="Your Email" class="w-full px-4 py-3 rounded-xl bg-darkLighter border border-darkLighter text-softWhite placeholder-softGray/50 transition">
+                <input type="text" placeholder="Company Name" class="w-full px-4 py-3 rounded-xl bg-darkLighter border border-darkLighter text-softWhite placeholder-softGray/50 transition">
+                <button type="submit" class="btn-primary w-full py-4 rounded-xl font-semibold text-dark">
+                    Submit Request <i class="fas fa-check ml-2"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Pricing Modal -->
+    <div id="pricingModal" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-dark/80 backdrop-blur-sm" onclick="closeModal('pricingModal')"></div>
+        <div class="relative glass rounded-3xl p-8 max-w-md w-full border border-electric/30 glow">
+            <button onclick="closeModal('pricingModal')" class="absolute top-4 right-4 text-softGray hover:text-softWhite">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-electric to-green-400 flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-credit-card text-dark text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Start Your Plan</h3>
+                <p class="text-softGray">Enter your details to get started with your selected plan.</p>
+            </div>
+            <form class="space-y-4">
+                <input type="text" placeholder="Full Name" class="w-full px-4 py-3 rounded-xl bg-darkLighter border border-darkLighter text-softWhite placeholder-softGray/50 transition">
+                <input type="email" placeholder="Email Address" class="w-full px-4 py-3 rounded-xl bg-darkLighter border border-darkLighter text-softWhite placeholder-softGray/50 transition">
+                <select class="w-full px-4 py-3 rounded-xl bg-darkLighter border border-darkLighter text-softWhite transition">
+                    <option>Basic - $29/month</option>
+                    <option selected>Pro - $79/month</option>
+                    <option>Premium - $199/month</option>
+                </select>
+                <button type="submit" class="btn-primary w-full py-4 rounded-xl font-semibold text-dark">
+                    Continue to Payment <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Portfolio Modal Template -->
+    <div id="portfolioModal1" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-dark/90 backdrop-blur-sm" onclick="closeModal('portfolioModal1')"></div>
+        <div class="relative glass rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-auto border border-electric/30">
+            <button onclick="closeModal('portfolioModal1')" class="absolute top-4 right-4 text-softGray hover:text-softWhite z-10">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=500&fit=crop" alt="Project" class="w-full h-64 object-cover rounded-t-3xl">
+            <div class="p-8">
+                <div class="inline-block px-3 py-1 rounded-full bg-electric/20 text-electric text-sm mb-4">Web Development</div>
+                <h3 class="text-2xl font-bold mb-4">E-Commerce Platform</h3>
+                <p class="text-softGray mb-6">
+                    A fully responsive e-commerce platform built with modern technologies. Features include real-time inventory management, secure payment processing, and an intuitive admin dashboard.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="px-3 py-1 rounded-full bg-darkLighter text-sm">React</span>
+                    <span class="px-3 py-1 rounded-full bg-darkLighter text-sm">Node.js</span>
+                    <span class="px-3 py-1 rounded-full bg-darkLighter text-sm">MongoDB</span>
+                    <span class="px-3 py-1 rounded-full bg-darkLighter text-sm">Stripe</span>
+                </div>
+                <a href="#" class="btn-primary inline-flex items-center px-6 py-3 rounded-xl font-semibold text-dark">
+                    View Live Project <i class="fas fa-external-link-alt ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="successToast" class="fixed bottom-6 right-6 glass rounded-2xl p-4 border border-green-500/30 transform translate-y-20 opacity-0 transition-all z-50">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center">
+                <i class="fas fa-check text-white"></i>
+            </div>
+            <div>
+                <div class="font-semibold text-softWhite">Success!</div>
+                <div class="text-sm text-softGray">Your message has been sent.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMobileMenuBtn = document.getElementById('closeMobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+            setTimeout(() => {
+                mobileMenu.classList.add('show');
+            }, 10);
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('show');
+            setTimeout(() => {
+                mobileMenu.classList.add('hidden');
+            }, 300);
+        }
+
+        closeMobileMenuBtn.addEventListener('click', closeMobileMenu);
+
+        // Modal Functions
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.add('show');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('show');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal.show').forEach(modal => {
+                    closeModal(modal.id);
+                });
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        const navbar = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-darkLight/95');
+            } else {
+                navbar.classList.remove('bg-darkLight/95');
+            }
+        });
+
+        // Contact Form Submission
+        const contactForm = document.getElementById('contactForm');
+        const successToast = document.getElementById('successToast');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Show success toast
+            successToast.style.transform = 'translateY(0)';
+            successToast.style.opacity = '1';
+            
+            // Reset form
+            contactForm.reset();
+            
+            // Hide toast after 3 seconds
+            setTimeout(() => {
+                successToast.style.transform = 'translateY(20px)';
+                successToast.style.opacity = '0';
+            }, 3000);
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Apply animation to sections
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+
+        // Make hero section visible immediately
+        document.getElementById('home').style.opacity = '1';
+        document.getElementById('home').style.transform = 'translateY(0)';
+    </script>
+
+</body>
+</html>
